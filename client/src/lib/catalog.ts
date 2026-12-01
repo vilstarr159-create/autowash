@@ -4,6 +4,11 @@ export const assets = {
   exterior: "/manus-storage/public/perla-pink-foam_8b93e03b.webp",
 } as const;
 
+export const location = {
+  address: "гр. Мартен, 7058, ул. „Капитан Петко войвода“ №19",
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("ул. Капитан Петко войвода 19, 7058 Мартен, България")}`,
+} as const;
+
 export type ServiceCategory = "all" | "exterior" | "interior";
 export const categories: { id: ServiceCategory; label: string }[] = [
   { id: "all", label: "Всичко" },
@@ -83,8 +88,7 @@ export const questions = [
   },
   {
     question: "Къде се намира автомивката и кога работи?",
-    answer:
-      "Точният адрес на обекта и работното време предстои да бъдат добавени. Седалището на Перла-72 ЕООД е в гр. Мартен, Витоша №20, но то не е потвърден адрес за посещение на автомивката. Не е потвърден денонощен режим.",
+    answer: `Автомивката се намира на ${location.address}. Използвай връзката за навигация в секцията за посещение. Работното време предстои да бъде добавено; не е потвърден денонощен режим. Фирменото седалище на Витоша №20 е различно от адреса на обекта.`,
   },
   {
     question: "Снимките показват ли реалния обект?",

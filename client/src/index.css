@@ -2250,3 +2250,36 @@ summary::-webkit-details-marker {
     font-size: 11px;
   }
 }
+
+/* Confirmed physical address: keep the directions action separate from company data. */
+.confirmed-location {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.confirmed-location .button {
+  flex-shrink: 0;
+}
+.business-location-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 900px;
+}
+.business-location-note strong {
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  .confirmed-location {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .confirmed-location .button {
+    grid-column: 2;
+    width: fit-content;
+  }
+}
+@media (max-width: 600px) {
+  .confirmed-location .button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

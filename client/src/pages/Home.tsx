@@ -13,7 +13,7 @@ import {
 import SiteHeader, { Brand } from "@/components/SiteHeader";
 import ServiceCatalog from "@/components/ServiceCatalog";
 import ObjectGallery from "@/components/ObjectGallery";
-import { assets, questions } from "@/lib/catalog";
+import { assets, location, questions } from "@/lib/catalog";
 
 export default function Home() {
   return (
@@ -170,8 +170,7 @@ export default function Home() {
               <p>
                 Открий Перла — автомивка на самообслужване.
                 <br />
-                Адресът за посещение и работното време предстои да бъдат
-                добавени.
+                {location.address}
               </p>
             </div>
             <div className="draft-banner-action">
@@ -200,12 +199,11 @@ export default function Home() {
                 </h2>
               </div>
               <div className="heading-note">
-                <span className="outline-label">
-                  Контакти · Предстои попълване
-                </span>
+                <span className="outline-label">Адресът е потвърден</span>
                 <p>
-                  Снимките и оборудването вече са потвърдени. Контактите,
-                  работното време и адресът за посещение очакват попълване.
+                  Намери ни на ул. „Капитан Петко войвода“ №19 в Мартен.
+                  Телефонът, имейлът и работното време предстои да бъдат
+                  добавени.
                 </p>
               </div>
             </div>
@@ -229,25 +227,33 @@ export default function Home() {
                 <p>Графикът още не е предоставен.</p>
               </div>
             </div>
-            <div className="location-note">
+            <div className="location-note confirmed-location">
               <div className="location-icon">
                 <MapPin size={27} strokeWidth={1.4} aria-hidden="true" />
               </div>
               <div>
-                <p className="eyebrow">Седалище на дружеството</p>
-                <h3>гр. Мартен, Витоша №20</h3>
+                <p className="eyebrow">Адрес на автомивката</p>
+                <h3>{location.address}</h3>
                 <p>
-                  Това е фирменото седалище, а не потвърден адрес на
-                  автомивката.
-                  <br />
-                  Точният адрес за посещение и картата предстоят да бъдат
-                  добавени.
+                  Тук ще откриеш 4-те клетки за миене и 4-те прахосмукачки на
+                  самообслужване.
                 </p>
               </div>
-              <span className="outline-label">
-                Адресът на обекта не е потвърден
-              </span>
+              <a
+                className="button button-primary"
+                href={location.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Навигация в Google Maps{" "}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
             </div>
+            <p className="business-location-note">
+              <strong>Седалище на дружеството:</strong> Перла-72 ЕООД, ЕИК
+              208951603 — гр. Мартен, Витоша №20. Това е адресът на управление,
+              а не адресът за посещение.
+            </p>
           </div>
         </section>
         <section className="section faq-section">

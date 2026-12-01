@@ -8,6 +8,7 @@ export function Brand({ inverse = false }: { inverse?: boolean }) {
       href="#top"
       className={`brand ${inverse ? "brand-inverse" : ""}`}
       aria-label="Перла-72 — начало"
+      onClick={() => document.getElementById("top")?.focus()}
     >
       <img
         src={assets.logo}
@@ -19,33 +20,32 @@ export function Brand({ inverse = false }: { inverse?: boolean }) {
         <span className="wordmark">
           ПЕРЛА<span className="brand-number">72</span>
         </span>
-        <span className="brand-caption">АВТОМИВКА & АВТО ГРИЖА</span>
+        <span className="brand-caption">АВТОМИВКА НА САМООБСЛУЖВАНЕ</span>
       </span>
     </a>
   );
 }
 
-export default function SiteHeader({ onDraft }: { onDraft: () => void }) {
+export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const links = [
-    { href: "#services", label: "Услуги" },
-    { href: "#packages", label: "Пакети" },
-    { href: "#approach", label: "Нашият подход" },
+    { href: "#services", label: "Самообслужване" },
+    { href: "#approach", label: "Как работи" },
+    { href: "#gallery", label: "Галерия" },
     { href: "#contacts", label: "Контакти" },
   ];
   function closeMenu() {
     setMenuOpen(false);
     menuButton.current?.focus();
   }
-
   return (
     <>
       <div className="concept-strip">
         <span className="status-dot" />
-        <span>НОВА ВИЗУАЛНА КОНЦЕПЦИЯ</span>
+        <span>4 КЛЕТКИ · 4 ПРАХОСМУКАЧКИ</span>
         <span className="concept-detail">
-          Контактите, услугите и цените предстоят да бъдат потвърдени.
+          Цените, контактите и работното време предстои да бъдат добавени.
         </span>
       </div>
       <header
@@ -66,19 +66,15 @@ export default function SiteHeader({ onDraft }: { onDraft: () => void }) {
               </a>
             ))}
           </nav>
-          <button
-            id="draft-trigger"
-            className="button button-primary header-cta"
-            onClick={onDraft}
-          >
-            Подготви запитване <ArrowUpRight size={17} aria-hidden="true" />
-          </button>
+          <a className="button button-primary header-cta" href="#contacts">
+            Как да ни намериш <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
           <button
             ref={menuButton}
             className="menu-toggle"
             aria-label={menuOpen ? "Затвори менюто" : "Отвори менюто"}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls={menuOpen ? "mobile-navigation" : undefined}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -96,15 +92,13 @@ export default function SiteHeader({ onDraft }: { onDraft: () => void }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             ))}
-            <button
-              className="button button-primary"
-              onClick={() => {
-                closeMenu();
-                onDraft();
-              }}
+            <a
+              href="#contacts"
+              className="button button-primary mobile-location-cta"
+              onClick={closeMenu}
             >
-              Подготви запитване <ArrowUpRight size={17} aria-hidden="true" />
-            </button>
+              Как да ни намериш <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </nav>
         )}
       </header>

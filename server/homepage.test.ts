@@ -3,9 +3,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "../client/src/pages/Home";
 
-// Missing semantic navigation or false business contacts would break these tests.
-describe("public car-care concept page", () => {
-  it("exposes a main landmark and section navigation to the service catalog", () => {
+// Missing navigation, false contact channels or inaccurate facility facts break these tests.
+describe("public self-service page", () => {
+  it("exposes a main landmark and section navigation to the facilities", () => {
     const html = renderToStaticMarkup(createElement(Home));
     expect(html).toMatch(/<main[^>]*id="main-content"/);
     expect(html).toMatch(/<nav[^>]*aria-label=/);
@@ -21,11 +21,18 @@ describe("public car-care concept page", () => {
     expect(html).not.toMatch(/href="(?:tel:|mailto:)/);
   });
 
-  it("marks automotive photographs as illustrations, not documented results", () => {
+  it("renders owner-supplied object photographs and both confirmed facilities", () => {
     const html = renderToStaticMarkup(createElement(Home));
-    expect(html).toContain("Илюстративно изображение");
-    expect(html).toMatch(/alt="[^"]+"/);
-    expect(html).toContain("Предложен каталог");
-    expect(html).toContain("Цените предстоят");
+    expect(html).toContain("4 клетки за миене");
+    expect(html).toContain("4 прахосмукачки");
+    expect(html).toContain("последно поколение");
+    expect(html).toContain(
+      "/manus-storage/public/perla-self-service_fb794544.webp"
+    );
+    expect(html).toContain(
+      "/manus-storage/public/perla-pink-foam_8b93e03b.webp"
+    );
+    expect(html).not.toContain("Илюстративно изображение");
+    expect(html).not.toContain("Предложен каталог");
   });
 });

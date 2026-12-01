@@ -1,79 +1,72 @@
-import { useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
   CalendarDays,
   ChevronDown,
-  FileText,
+  Droplets,
+  Hand,
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
-  Sparkles,
+  Wind,
 } from "lucide-react";
 import SiteHeader, { Brand } from "@/components/SiteHeader";
 import ServiceCatalog from "@/components/ServiceCatalog";
-import Packages from "@/components/Packages";
-import RequestDialog from "@/components/RequestDialog";
+import ObjectGallery from "@/components/ObjectGallery";
 import { assets, questions } from "@/lib/catalog";
 
 export default function Home() {
-  const [draftOpen, setDraftOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState("complete");
-  const [vehicle, setVehicle] = useState("car");
-  const returnFocus = useRef<HTMLElement | null>(null);
-  function openDraft(service = "complete") {
-    returnFocus.current = document.activeElement as HTMLElement | null;
-    setSelectedService(service);
-    setDraftOpen(true);
-  }
-
   return (
-    <div id="top" className="site-shell">
-      <a href="#main-content" className="skip-link">
+    <div id="top" className="site-shell" tabIndex={-1}>
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={() => document.getElementById("main-content")?.focus()}
+      >
         Към основното съдържание
       </a>
-      <SiteHeader onDraft={() => openDraft()} />
-      <main id="main-content">
-        <section className="hero" aria-labelledby="hero-title">
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <section
+          className="hero self-service-hero"
+          aria-labelledby="hero-title"
+        >
           <img
             className="hero-image"
             src={assets.hero}
-            alt="Илюстративно изображение на графитен автомобил с водни капки"
+            alt="Реалният обект на автомивка Перла: фасада и клетки за миене на самообслужване"
             fetchPriority="high"
-            width="1920"
-            height="1080"
+            width="1800"
+            height="1350"
           />
           <div className="hero-shade" />
           <div className="page-width hero-inner">
             <div className="hero-content">
               <p className="eyebrow hero-eyebrow">
-                <span /> ПЕРЛА-72 · АВТОМОБИЛНА ГРИЖА
+                <span /> ПЕРЛА · АВТОМИВКА НА САМООБСЛУЖВАНЕ
               </p>
               <h1 id="hero-title">
-                Чистота,
+                Измий сам.
                 <br />
-                която се
+                Усети
                 <br />
-                <span>усеща.</span>
+                <span>разликата.</span>
               </h1>
               <p className="hero-description">
-                От първия поглед до всеки детайл.
-                <br />
-                Открий новата визия на грижата за твоя автомобил.
+                Твоят автомобил. Твоят ритъм. Твоят блясък.
+                <br />4 клетки за миене и 4 прахосмукачки от последно поколение.
               </p>
               <div className="hero-actions">
                 <a href="#services" className="button button-primary">
-                  Разгледай услугите{" "}
+                  Открий самообслужването{" "}
                   <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
-                <a href="#packages" className="button button-ghost">
-                  Избери своя пакет
+                <a href="#gallery" className="button button-ghost">
+                  Разгледай обекта
                 </a>
               </div>
               <div className="hero-signature">
-                <span className="signature-line" /> С ГРИЖА. ДО ПОСЛЕДНИЯ
-                ДЕТАЙЛ.
+                <span className="signature-line" /> ЧИСТОТАТА Е В ТВОИТЕ РЪЦЕ.
               </div>
             </div>
           </div>
@@ -81,118 +74,114 @@ export default function Home() {
             <a href="#services" className="explore-link">
               <ArrowDown size={17} aria-hidden="true" /> Открий повече
             </a>
-            <span>Илюстративно изображение · Нова визуална концепция</span>
+            <span>Реална снимка от автомивка Перла</span>
           </div>
           <span className="hero-sideword" aria-hidden="true">
-            PERLA / 72
+            SELF / SERVICE
           </span>
         </section>
         <div className="care-ribbon">
           <div className="page-width ribbon-inner">
             <span>
-              <Sparkles size={22} strokeWidth={1.4} aria-hidden="true" />
-              Чист екстериор
+              <Droplets size={22} strokeWidth={1.4} aria-hidden="true" />4
+              клетки за миене
             </span>
             <span>
-              <ShieldCheck size={22} strokeWidth={1.4} aria-hidden="true" />
-              Свеж интериор
+              <Wind size={22} strokeWidth={1.4} aria-hidden="true" />4
+              прахосмукачки
             </span>
             <span>
-              <FileText size={22} strokeWidth={1.4} aria-hidden="true" />
-              Ясен обхват на грижата
+              <Hand size={22} strokeWidth={1.4} aria-hidden="true" />
+              Изцяло на самообслужване
             </span>
             <a href="#contacts">
               Перла-72 ЕООД <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </div>
-        <ServiceCatalog onSelect={openDraft} />
+        <ServiceCatalog />
         <section id="approach" className="section approach-section">
           <div className="page-width approach-layout">
             <div className="approach-intro">
               <p className="eyebrow">
-                <span /> НАШИЯТ ПОДХОД КЪМ САЙТА
+                <span /> ЛЕСНО. САМОСТОЯТЕЛНО. ПО ТВОЯ НАЧИН.
               </p>
               <h2>
-                Добрата грижа
+                Ти държиш
                 <br />
-                започва с<br />
-                <span>яснота.</span>
+                <span>контрола.</span>
               </h2>
               <p>
-                Изборът трябва да е лесен. Затова подреждаме услугите разбираемо
-                и отличаваме потвърдената информация от тази, която предстои.
+                Миене отвън и грижа отвътре — на самообслужване. Следвай
+                указанията на оборудването и отдели внимание на детайлите, които
+                са важни за теб.
               </p>
-              <a className="text-button" href="#packages">
-                Открий подходящия пакет{" "}
-                <ArrowUpRight size={18} aria-hidden="true" />
+              <a className="text-button" href="#gallery">
+                Виж реалния обект <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
             <div className="approach-steps">
               <article>
                 <span className="step-number">01</span>
                 <div>
-                  <h3>Избери какво е важно.</h3>
+                  <h3>Избери клетка.</h3>
                   <p>
-                    Екстериор, интериор или комплексна грижа. Разгледай
-                    предложенията и сравни обхвата.
+                    Използвай една от 4-те клетки за миене. Преди да започнеш,
+                    запознай се с инструкциите и условията на панела.
                   </p>
                 </div>
               </article>
               <article>
                 <span className="step-number">02</span>
                 <div>
-                  <h3>Уточни детайлите.</h3>
+                  <h3>Измий по своя начин.</h3>
                   <p>
-                    Тип автомобил, желана услуга и удобно посещение. Подготви
-                    чернова, без да изпращаш лични данни към автомивката.
+                    Управлявай миенето сам според указанията на място. Наличните
+                    програми и актуалните цени се проверяват на обекта.
                   </p>
                 </div>
               </article>
               <article>
                 <span className="step-number">03</span>
                 <div>
-                  <h3>Без неясни обещания.</h3>
+                  <h3>Завърши и отвътре.</h3>
                   <p>
-                    Реални цени и записване ще се добавят след потвърждение.
-                    Черновата не е заявка и не е запазен час.
+                    За интериора използвай една от 4-те прахосмукачки от
+                    последно поколение. Малките детайли правят усещането за
+                    чистота цялостно.
                   </p>
                 </div>
               </article>
             </div>
           </div>
         </section>
-        <Packages
-          vehicle={vehicle}
-          onVehicle={setVehicle}
-          onSelect={openDraft}
-        />
-        <section className="draft-banner">
+        <ObjectGallery />
+        <section className="draft-banner visit-banner">
           <div className="page-width draft-banner-inner">
             <div>
               <p className="eyebrow">
-                <span /> СЛЕДВАЩАТА СТЪПКА, БЕЗ ИЗЛИШНО УСИЛИЕ
+                <span /> ОТВЪН БЛЯСЪК. ОТВЪТРЕ СВЕЖЕСТ.
               </p>
               <h2>
-                Твоята грижа.
-                <br />В няколко лесни стъпки.
+                Четири клетки.
+                <br />
+                Безброй детайли.
               </h2>
               <p>
-                Подготви чернова на запитване. Прегледай я и я свали за себе си.
+                Открий Перла — автомивка на самообслужване.
                 <br />
-                Нищо не се изпраща към автомивката.
+                Адресът за посещение и работното време предстои да бъдат
+                добавени.
               </p>
             </div>
             <div className="draft-banner-action">
-              <button
-                className="button button-light"
-                onClick={() => openDraft()}
-              >
-                Подготви запитване <ArrowUpRight size={20} aria-hidden="true" />
-              </button>
+              <a className="button button-light" href="#contacts">
+                Информация за посещение{" "}
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </a>
               <span>
-                <FileText size={14} aria-hidden="true" /> Само локален преглед ·
-                Не потвърждава час
+                <MapPin size={14} aria-hidden="true" /> Само потвърдени данни за
+                обекта
               </span>
             </div>
           </div>
@@ -215,9 +204,8 @@ export default function Home() {
                   Контакти · Предстои попълване
                 </span>
                 <p>
-                  Добавяме само потвърдени данни.
-                  <br />
-                  Без измислени телефони и адреси за посещение.
+                  Снимките и оборудването вече са потвърдени. Контактите,
+                  работното време и адресът за посещение очакват попълване.
                 </p>
               </div>
             </div>
@@ -232,7 +220,7 @@ export default function Home() {
                 <Mail strokeWidth={1.5} size={24} aria-hidden="true" />
                 <span>ИМЕЙЛ</span>
                 <h3>Предстои добавяне</h3>
-                <p>Канал за запитвания след потвърждение.</p>
+                <p>Канал за въпроси след потвърждение.</p>
               </div>
               <div className="contact-tile">
                 <CalendarDays strokeWidth={1.5} size={24} aria-hidden="true" />
@@ -271,7 +259,7 @@ export default function Home() {
               <h2>
                 Преди
                 <br />
-                <span className="muted-heading">да продължиш.</span>
+                <span className="muted-heading">посещението.</span>
               </h2>
             </div>
             <div className="faq-list">
@@ -293,11 +281,15 @@ export default function Home() {
           <div className="footer-top">
             <Brand inverse />
             <p>
-              Грижа за автомобила.
+              Автомивка на самообслужване.
               <br />
-              <span>Яснота във всеки детайл.</span>
+              <span>Чистотата е в твоите ръце.</span>
             </p>
-            <a href="#top" className="back-top">
+            <a
+              href="#top"
+              className="back-top"
+              onClick={() => document.getElementById("top")?.focus()}
+            >
               Към началото <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
@@ -305,7 +297,7 @@ export default function Home() {
             <span>
               © {new Date().getFullYear()} Перла-72 ЕООД · ЕИК 208951603
             </span>
-            <span>Нова идентичност · Визуална концепция</span>
+            <span>4 клетки · 4 прахосмукачки · Реални снимки</span>
             <a
               href="https://web.company.guru/208951603"
               target="_blank"
@@ -316,13 +308,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-      <RequestDialog
-        open={draftOpen}
-        onOpenChange={setDraftOpen}
-        initialService={selectedService}
-        initialVehicle={vehicle}
-        onReturnFocus={() => returnFocus.current?.focus()}
-      />
     </div>
   );
 }

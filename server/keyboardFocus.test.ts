@@ -6,17 +6,16 @@ import {
   fireEvent,
   render,
   screen,
-  waitFor,
+  within,
 } from "@testing-library/react";
 import SiteHeader from "../client/src/components/SiteHeader";
-import Home from "../client/src/pages/Home";
 
-// These interactions catch detached focus targets and missing transition focus.
 afterEach(cleanup);
 
-describe("keyboard focus lifecycle", () => {
+// Missing close handlers must not leave focus in an unmounted mobile disclosure.
+describe("mobile keyboard focus lifecycle", () => {
   it("closes the mobile disclosure with Escape from its focused toggle", () => {
-    render(createElement(SiteHeader, { onDraft: () => undefined }));
+    render(createElement(SiteHeader));
     const toggle = screen.getByRole("button", { name: "Отвори менюто" });
     toggle.focus();
     fireEvent.click(toggle);
@@ -28,7 +27,7 @@ describe("keyboard focus lifecycle", () => {
   });
 
   it("returns focus to the toggle when a mobile navigation link closes the menu", () => {
-    render(createElement(SiteHeader, { onDraft: () => undefined }));
+    render(createElement(SiteHeader));
     const toggle = screen.getByRole("button", { name: "Отвори менюто" });
     fireEvent.click(toggle);
     const mobileNav = screen.getByRole("navigation", {
@@ -45,50 +44,33 @@ describe("keyboard focus lifecycle", () => {
     expect(document.activeElement).toBe(toggle);
   });
 
-  it("returns focus to the connected menu toggle after a mobile-triggered dialog closes", async () => {
-    render(createElement(Home));
+  it("closes the mobile menu when the main location action is followed", () => {
+    render(createElement(SiteHeader));
     const toggle = screen.getByRole("button", { name: "Отвори менюто" });
     fireEvent.click(toggle);
     const mobileNav = screen.getByRole("navigation", {
       name: "Мобилна навигация",
     });
-    const trigger = mobileNav.querySelector<HTMLButtonElement>("button")!;
-    trigger.focus();
-    fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("button", { name: "Затвори черновата" }));
-    await waitFor(() => expect(document.activeElement).toBe(toggle));
-  });
-
-  it("moves focus to the preview heading after a valid local draft is reviewed", async () => {
-    render(createElement(Home));
-    fireEvent.click(document.getElementById("draft-trigger")!);
-    fireEvent.change(screen.getByLabelText(/Твоето име/), {
-      target: { value: "Иван" },
+    const location = within(mobileNav).getByRole("link", {
+      name: "Как да ни намериш",
     });
-    const review = screen.getByRole("button", { name: "Прегледай черновата" });
-    review.focus();
-    fireEvent.click(review);
-    await waitFor(() =>
-      expect(document.activeElement).toBe(
-        screen.getByRole("heading", { name: "Черновата е готова за преглед." })
-      )
-    );
+    expect(location.getAttribute("href")).toBe("#contacts");
+    location.focus();
+    fireEvent.click(location);
+    expect(
+      screen.queryByRole("navigation", { name: "Мобилна навигация" })
+    ).toBeNull();
+    expect(document.activeElement).toBe(toggle);
   });
+});
 
-  it("moves focus back to the name field when the draft is edited", async () => {
-    render(createElement(Home));
-    fireEvent.click(document.getElementById("draft-trigger")!);
-    fireEvent.change(screen.getByLabelText(/Твоето име/), {
-      target: { value: "Иван" },
-    });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Прегледай черновата" })
-    );
-    const edit = screen.getByRole("button", { name: "Редактирай" });
-    edit.focus();
-    fireEvent.click(edit);
-    await waitFor(() =>
-      expect(document.activeElement).toBe(screen.getByLabelText(/Твоето име/))
-    );
-  });
+it("references a controlled navigation only when that navigation is mounted", () => {
+  render(createElement(SiteHeader));
+  const toggle = screen.getByRole("button", { name: "Отвори менюто" });
+  expect(toggle.getAttribute("aria-controls")).toBeNull();
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-controls")).toBe("mobile-navigation");
+  expect(document.getElementById("mobile-navigation")).not.toBeNull();
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-controls")).toBeNull();
 });

@@ -2,6 +2,10 @@ export const assets = {
   logo: "/manus-storage/public/async-images/FsynMXHJelUkpBzlvvmcZF/image-1.webp",
   hero: "/manus-storage/public/perla-self-service_fb794544.webp",
   exterior: "/manus-storage/public/perla-pink-foam_8b93e03b.webp",
+  siteExterior: "/images/perla-exterior-sign.webp",
+  washBay: "/images/perla-wash-bay.webp",
+  controlPanel: "/images/perla-control-panel.webp",
+  instructions: "/images/perla-instructions.webp",
 } as const;
 
 export const location = {
@@ -68,6 +72,38 @@ export const gallery = [
     width: 472,
     height: 752,
   },
+  {
+    src: assets.siteExterior,
+    title: "Фасадата с табелата",
+    caption: "Външният изглед на реалния обект",
+    alt: "Фасадата на автомивка Перла с табела и клетки за самообслужване",
+    width: 1536,
+    height: 2048,
+  },
+  {
+    src: assets.washBay,
+    title: "Клетка за миене",
+    caption: "Вътрешен изглед към клетка 3",
+    alt: "Вътрешността на клетка 3 за миене с панел за разплащане и подов сифон",
+    width: 1536,
+    height: 2048,
+  },
+  {
+    src: assets.controlPanel,
+    title: "Панел за управление",
+    caption: "Бутони и режими на място",
+    alt: "Близък кадър на панел за управление с бутони и обозначения на автомивката",
+    width: 1536,
+    height: 2048,
+  },
+  {
+    src: assets.instructions,
+    title: "Инструкции в клетката",
+    caption: "Указанията, които следваш на място",
+    alt: "Табло с инструкции и панел за управление в клетка 3 на автомивката",
+    width: 900,
+    height: 748,
+  },
 ];
 
 export const questions = [
@@ -93,7 +129,7 @@ export const questions = [
   {
     question: "Снимките показват ли реалния обект?",
     answer:
-      "Да. Снимките на фасадата и автомобила с розова пяна са реални снимки от обекта, предоставени за този сайт. Графичният символ при прахосмукачките е икона, а не снимка на оборудването.",
+      "Да. Кадрите на фасадата, клетката, панелите и автомобила с розова пяна са реални снимки, предоставени за този сайт. Графичният символ при прахосмукачките е икона, а не снимка на оборудването.",
   },
 ];
 

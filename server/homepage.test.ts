@@ -35,4 +35,12 @@ describe("public self-service page", () => {
     expect(html).not.toContain("Илюстративно изображение");
     expect(html).not.toContain("Предложен каталог");
   });
+
+  it("includes the newly uploaded real facility photographs in the gallery", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    expect(html).toContain("/images/perla-exterior-sign.webp");
+    expect(html).toContain("/images/perla-wash-bay.webp");
+    expect(html).toContain("/images/perla-control-panel.webp");
+    expect(html).toContain("/images/perla-instructions.webp");
+  });
 });

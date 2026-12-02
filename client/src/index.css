@@ -2013,12 +2013,6 @@ summary::-webkit-details-marker {
   letter-spacing: 0.16em;
   color: var(--teal-light);
 }
-.facility-price-note {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 770px;
-}
 .mobile-nav > a.mobile-location-cta {
   margin-top: 18px;
   padding: 14px 20px;

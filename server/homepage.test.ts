@@ -53,6 +53,17 @@ describe("public self-service page", () => {
     expect(html).not.toContain("4 клетки · 4 прахосмукачки");
   });
 
+  it("keeps the services section customer-facing instead of exposing draft notes", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    const servicesSection = html.slice(
+      html.indexOf('id="services"'),
+      html.indexOf('id="approach"')
+    );
+    expect(servicesSection).toContain("Избери как да се погрижиш за автомобила си.");
+    expect(servicesSection).not.toContain("точните програми предстоят да бъдат добавени");
+    expect(servicesSection).not.toContain("facility-price-note");
+  });
+
   it("includes the newly uploaded real facility photographs in the gallery", () => {
     const html = renderToStaticMarkup(createElement(Home));
     expect(html).toContain("/images/perla-exterior-sign.webp");

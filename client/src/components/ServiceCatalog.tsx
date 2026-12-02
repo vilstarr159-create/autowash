@@ -26,9 +26,7 @@ export default function ServiceCatalog() {
           </div>
           <div className="heading-note">
             <span className="outline-label">Автомивка на самообслужване</span>
-            <p>
-              Ти избираш как да се погрижиш за автомобила си.
-            </p>
+            <p>Избери как да се погрижиш за автомобила си.</p>
           </div>
         </div>
         <div
@@ -90,10 +88,6 @@ export default function ServiceCatalog() {
             </article>
           ))}
         </div>
-        <p className="facility-price-note">
-          Ценоразписът и точните програми предстоят да бъдат добавени. Провери
-          актуалните условия и указания на място.
-        </p>
       </div>
     </section>
   );

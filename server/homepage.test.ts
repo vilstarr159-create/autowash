@@ -36,6 +36,13 @@ describe("public self-service page", () => {
     expect(html).not.toContain("Предложен каталог");
   });
 
+  it("uses the wash-bay photograph in the first service card", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    expect(html).toMatch(
+      /class="service-photo"><img[^>]+src="\/images\/perla-wash-bay\.webp"/
+    );
+  });
+
   it("includes the newly uploaded real facility photographs in the gallery", () => {
     const html = renderToStaticMarkup(createElement(Home));
     expect(html).toContain("/images/perla-exterior-sign.webp");

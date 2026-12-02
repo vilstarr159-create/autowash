@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Plus, Wind } from "lucide-react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { categories, services, type ServiceCategory } from "@/lib/catalog";
 
 export default function ServiceCatalog() {
@@ -27,8 +27,7 @@ export default function ServiceCatalog() {
           <div className="heading-note">
             <span className="outline-label">Автомивка на самообслужване</span>
             <p>
-              4 клетки за миене и 4 прахосмукачки от последно поколение. Ти
-              избираш как да се погрижиш за автомобила си.
+              Ти избираш как да се погрижиш за автомобила си.
             </p>
           </div>
         </div>
@@ -55,31 +54,17 @@ export default function ServiceCatalog() {
         <div className="service-grid">
           {visible.map(service => (
             <article className="service-card" key={service.id}>
-              {service.image ? (
-                <div className="service-photo">
-                  <img
-                    src={service.image}
-                    alt={service.alt}
-                    loading="lazy"
-                    width="472"
-                    height="752"
-                  />
-                  <span className="image-note">Реална снимка от обекта</span>
-                  <span className="photo-number">{service.number}</span>
-                </div>
-              ) : (
-                <div className="service-art vacuum-art" aria-hidden="true">
-                  <div className="art-circle">
-                    <Wind strokeWidth={1} size={68} />
-                  </div>
-                  <span className="art-word">
-                    ЧИСТО.
-                    <br />И ОТВЪТРЕ.
-                  </span>
-                  <span className="photo-number">{service.number}</span>
-                  <span className="equipment-count">04 / ПРАХОСМУКАЧКИ</span>
-                </div>
-              )}
+              <div className="service-photo">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  loading="lazy"
+                  width="472"
+                  height="752"
+                />
+                <span className="image-note">Реална снимка от обекта</span>
+                <span className="photo-number">{service.number}</span>
+              </div>
               <div className="service-body">
                 <p className="service-label">{service.label}</p>
                 <h3>{service.title}</h3>

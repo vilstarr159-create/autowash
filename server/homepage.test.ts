@@ -43,6 +43,16 @@ describe("public self-service page", () => {
     );
   });
 
+  it("uses the control-panel photograph for the vacuum service and avoids combined capacity copy", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    expect(html).toMatch(
+      /class="service-photo"><img[^>]+src="\/images\/perla-control-panel\.webp"/
+    );
+    expect(html).not.toContain("4 клетки за миене и 4 прахосмукачки");
+    expect(html).not.toContain("4-те клетки за миене и 4-те прахосмукачки");
+    expect(html).not.toContain("4 клетки · 4 прахосмукачки");
+  });
+
   it("includes the newly uploaded real facility photographs in the gallery", () => {
     const html = renderToStaticMarkup(createElement(Home));
     expect(html).toContain("/images/perla-exterior-sign.webp");

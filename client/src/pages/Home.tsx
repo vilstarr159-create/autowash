@@ -54,7 +54,6 @@ export default function Home() {
               </h1>
               <p className="hero-description">
                 Твоят автомобил. Твоят ритъм. Твоят блясък.
-                <br />4 клетки за миене и 4 прахосмукачки от последно поколение.
               </p>
               <div className="hero-actions">
                 <a href="#services" className="button button-primary">
@@ -234,10 +233,7 @@ export default function Home() {
               <div>
                 <p className="eyebrow">Адрес на автомивката</p>
                 <h3>{location.address}</h3>
-                <p>
-                  Тук ще откриеш 4-те клетки за миене и 4-те прахосмукачки на
-                  самообслужване.
-                </p>
+                <p>Тук ще откриеш оборудването за самообслужване.</p>
               </div>
               <a
                 className="button button-primary"
@@ -303,7 +299,7 @@ export default function Home() {
             <span>
               © {new Date().getFullYear()} Перла-72 ЕООД · ЕИК 208951603
             </span>
-            <span>4 клетки · 4 прахосмукачки · Реални снимки</span>
+            <span>Реални снимки от обекта</span>
             <a
               href="https://web.company.guru/208951603"
               target="_blank"

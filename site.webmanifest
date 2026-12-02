@@ -1,0 +1,22 @@
+{
+  "name": "Перла-72 — Автомивка на самообслужване",
+  "short_name": "Перла-72",
+  "description": "Автомивка на самообслужване в гр. Мартен, ул. „Капитан Петко войвода“ №19. 4 клетки за миене и 4 прахосмукачки от последно поколение.",
+  "lang": "bg",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f3",
+  "theme_color": "#11787C",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/perla-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

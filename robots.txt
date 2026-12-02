@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /api/
+
+Sitemap: https://perla72-5vtal73s.manus.space/sitemap.xml

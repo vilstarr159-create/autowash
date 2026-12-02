@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://perla72-5vtal73s.manus.space/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/manus-storage/public/perla-self-service_fb794544.webp</image:loc>
+      <image:title>Обектът на автомивка Перла-72 в гр. Мартен</image:title>
+      <image:caption>Фасадата и клетките за миене на самообслужване на автомивка Перла-72</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/manus-storage/public/perla-pink-foam_8b93e03b.webp</image:loc>
+      <image:title>Миене с розова пяна в автомивка Перла-72</image:title>
+      <image:caption>Автомобил, покрит с розова пяна в клетка за миене на самообслужване</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/images/perla-exterior-sign.webp</image:loc>
+      <image:title>Фасадата с табелата на автомивка Перла-72</image:title>
+      <image:caption>Външният изглед на реалния обект в гр. Мартен</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/images/perla-wash-bay.webp</image:loc>
+      <image:title>Клетка за миене в автомивка Перла-72</image:title>
+      <image:caption>Вътрешен изглед към клетка 3 за миене на самообслужване</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/images/perla-control-panel.webp</image:loc>
+      <image:title>Панел за управление в автомивка Перла-72</image:title>
+      <image:caption>Бутони и режими на място за прахосмукачка, въздух и пауза</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://perla72-5vtal73s.manus.space/images/perla-instructions.webp</image:loc>
+      <image:title>Инструкции в клетката на автомивка Перла-72</image:title>
+      <image:caption>Табло с инструкции и панел за разплащане в клетка 3</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://perla72-5vtal73s.manus.space/manus-storage/public/perla-self-service_fb794544.webp</video:thumbnail_loc>
+      <video:title>Перла-72 в действие — Автомивка на самообслужване</video:title>
+      <video:description>Кратко рекламно видео представяне на автомивка на самообслужване Перла-72 в гр. Мартен.</video:description>
+      <video:content_loc>https://perla72-5vtal73s.manus.space/videos/perla-promo.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+    </video:video>
+  </url>
+</urlset>

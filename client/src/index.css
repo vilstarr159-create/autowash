@@ -128,12 +128,13 @@ p {
   top: 12px;
 }
 .concept-strip {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 7px 20px;
   background: #e7efea;
+  border-bottom-style: dotted;
   font-size: 9px;
   letter-spacing: 0.1em;
   font-weight: 600;

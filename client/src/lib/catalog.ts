@@ -1,5 +1,5 @@
 export const assets = {
-  logo: "/manus-storage/public/async-images/FsynMXHJelUkpBzlvvmcZF/image-1.webp",
+  logo: "/images/perla-logo.png",
   hero: "/manus-storage/public/perla-self-service_fb794544.webp",
   exterior: "/manus-storage/public/perla-pink-foam_8b93e03b.webp",
   siteExterior: "/images/perla-exterior-sign.webp",

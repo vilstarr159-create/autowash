@@ -43,4 +43,11 @@ describe("public self-service page", () => {
     expect(html).toContain("/images/perla-control-panel.webp");
     expect(html).toContain("/images/perla-instructions.webp");
   });
+
+  it("keeps the header focused on the brand and primary navigation", () => {
+    const html = renderToStaticMarkup(createElement(Home));
+    expect(html).toContain('src="/images/perla-logo.png"');
+    expect(html).not.toContain("Цените, контактите и работното време");
+    expect(html).not.toContain("4 КЛЕТКИ · 4 ПРАХОСМУКАЧКИ");
+  });
 });

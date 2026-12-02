@@ -43,10 +43,6 @@ export default function SiteHeader() {
     <>
       <div className="concept-strip">
         <span className="status-dot" />
-        <span>4 КЛЕТКИ · 4 ПРАХОСМУКАЧКИ</span>
-        <span className="concept-detail">
-          Цените, контактите и работното време предстои да бъдат добавени.
-        </span>
       </div>
       <header
         className="site-header"
